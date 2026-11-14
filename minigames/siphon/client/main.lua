@@ -57,7 +57,7 @@ local function siphon()
         return notify(data or 'try_again')
     end
 
-    local result, litres, can, spilled = Siphon.run(vehicle, data)
+    local result, litres, can, spilled = Playing(Siphon.run, vehicle, data)
     busy = false
 
     if result == 'done' then

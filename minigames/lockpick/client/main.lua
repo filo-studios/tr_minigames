@@ -53,7 +53,7 @@ local function pick(vehicle, door)
         return notify(data or 'try_again')
     end
 
-    local result, extra = Lockpick.run(vehicle, door, data)
+    local result, extra = Playing(Lockpick.run, vehicle, door, data)
     busy = false
 
     if result == 'opened' then
@@ -72,7 +72,9 @@ local function pick(vehicle, door)
 end
 
 RegisterCommand(cfg.command, function() pick() end, false)
-RegisterKeyMapping(cfg.command, t('keybind'), 'keyboard', cfg.key)
+if cfg.key then
+    RegisterKeyMapping(cfg.command, t('keybind'), 'keyboard', cfg.key)
+end
 
 -- For an inventory's "use" action, e.g. ox_inventory: client = { export = 'tr_minigames.lockpick' }
 exports('lockpick', function() pick() end)

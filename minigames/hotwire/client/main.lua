@@ -27,7 +27,7 @@ local function hotwire()
         return notify(data or 'try_again')
     end
 
-    local result, extra = Hotwire.run(vehicle, data)
+    local result, extra = Playing(Hotwire.run, vehicle, data)
     busy = false
 
     if result == 'started' then
@@ -42,30 +42,37 @@ local function hotwire()
     end
 end
 
-RegisterCommand(cfg.command, hotwire, false)
-RegisterKeyMapping(cfg.command, t('keybind'), 'keyboard', cfg.key)
+-- RegisterCommand(cfg.command, hotwire, false)
+-- if cfg.key then
+--     RegisterKeyMapping(cfg.command, t('keybind'), 'keyboard', cfg.key)
+-- end
+
+-- filo_vehiclekeys starts the hotwire through this export from its own keybind and prompt.
+exports('hotwire', hotwire)
 
 -- A hotwired car whose engine was turned off can't be started either: it has to be wired again.
-CreateThread(function()
-    local PROMPT = 'tr_minigames:hotwire'
+if cfg.prompt ~= false then
+    CreateThread(function()
+        local PROMPT = 'tr_minigames:hotwire'
 
-    while true do
-        local vehicle = TR.cache.vehicle
+        while true do
+            local vehicle = TR.cache.vehicle
 
-        if vehicle and TR.cache.seat == -1 and not busy and not GetIsVehicleEngineRunning(vehicle)
-            and not TR.keys.hasKeys(vehicle) and Hotwire.canTry(vehicle) then
-            TR.ui.textui.show(PROMPT, {
-                key = TR.ui.keyOf(cfg.command, cfg.key),
-                text = t(Hotwire.isBike(vehicle) and 'prompt_hotwire_bike' or 'prompt_hotwire'),
-                sub = cfg.item and t('prompt_item') or nil,
-            })
-        else
-            TR.ui.textui.hide(PROMPT)
+            if vehicle and TR.cache.seat == -1 and not busy and not GetIsVehicleEngineRunning(vehicle)
+                and not TR.keys.hasKeys(vehicle) and Hotwire.canTry(vehicle) then
+                TR.ui.textui.show(PROMPT, {
+                    key = TR.ui.keyOf(cfg.command, cfg.key),
+                    text = t(Hotwire.isBike(vehicle) and 'prompt_hotwire_bike' or 'prompt_hotwire'),
+                    sub = cfg.item and t('prompt_item') or nil,
+                })
+            else
+                TR.ui.textui.hide(PROMPT)
+            end
+
+            Wait(250)
         end
-
-        Wait(250)
-    end
-end)
+    end)
+end
 
 -- /hotwire_rig <x> <y> <z> [pitch]: prints a line for Config.hotwire.vehicleFits, or on a bike for bikeFits (the
 -- switch block's middle in the bike's space)

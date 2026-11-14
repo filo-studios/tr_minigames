@@ -2,11 +2,11 @@ Config.lockpick = {
     enabled = true,
 
     command = 'lockpick',
-    key = 'G',
-    prompt = true,
-    target = true,
+    key = false, -- no key mapping: filo_vehiclekeys starts it from its lockpick item
+    prompt = false, -- filo_vehiclekeys handles prompts
+    target = false,
 
-    item = 'lishi_pick', -- false for none
+    item = 'lockpick', -- filo_vehiclekeys' lockpick item (false for none)
     breakChance = 1.0,
 
     devMode = false, -- admin tools; keep it off on a live server
