@@ -4,7 +4,7 @@ Config.hotwire = {
     command = 'hotwire',
     key = false, -- no key mapping: filo_vehiclekeys' hotwire key starts it (exports.tr_minigames:hotwire)
 
-    prompt = false, -- filo_vehiclekeys shows the prompt (sleepless_prompts)
+    prompt = false, -- filo_vehiclekeys shows the prompt (filo_prompts)
     item = 'wire_strippers', -- false for none
     breakChance = 0.35,
 
